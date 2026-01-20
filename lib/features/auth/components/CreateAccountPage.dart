@@ -150,16 +150,18 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
               /// Request OTP Button (ONLY)
               Obx(() {
                 return CustomButton(
+                  isLoading: widget.authController.isLoading.value,
                   title: "Request OTP",
                   backgroundColor: widget.authController.isVerify.value
                       ? AppColors.buttonPrimary
                       : Colors.grey,
-                  onTap: widget.authController.isVerify.value
+                  onTap:
+                      (widget.authController.isVerify.value &&
+                          !widget.authController.isLoading.value)
                       ? widget.onRequestOtp
                       : null,
                 );
               }),
-
               Gap(AppSpacing.spaceXxxxl),
 
               InkWell(

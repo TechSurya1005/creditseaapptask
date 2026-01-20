@@ -1,6 +1,8 @@
 abstract class AppUrl {
-  static const String baseUrlProd = "http://192.168.1.4:5001/api"; // Production
-  static const String baseUrlDev = "http://192.168.1.4:5001/api"; // Development
+  static const String baseUrlProd =
+      "https://creditseataskbackend.onrender.com/api"; // Production
+  static const String baseUrlDev =
+      "https://creditseataskbackend.onrender.com/api"; // Development
   static AppUrlEndpoints get authEndPoints => _AuthEndPoints();
 }
 

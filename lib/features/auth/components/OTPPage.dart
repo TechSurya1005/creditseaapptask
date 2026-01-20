@@ -117,13 +117,16 @@ class _OTPPageState extends State<OTPPage> {
               /// Verify OTP Button (ONLY)
               Obx(() {
                 return CustomButton(
+                  isLoading: widget.authController.isLoading.value,
                   title: widget.authController.isOtpExpired.value
                       ? "OTP Expired"
                       : "Verify OTP",
                   backgroundColor: widget.authController.isOtpExpired.value
                       ? Colors.grey
                       : AppColors.buttonPrimary,
-                  onTap: widget.authController.isOtpExpired.value
+                  onTap:
+                      (widget.authController.isOtpExpired.value ||
+                          widget.authController.isLoading.value)
                       ? null
                       : widget.onTapVerify,
                 );

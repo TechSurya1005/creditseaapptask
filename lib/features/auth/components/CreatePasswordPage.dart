@@ -88,11 +88,14 @@ class CreatePasswordPage extends StatelessWidget {
                         authController.confirmPassword.value;
 
                 return CustomButton(
+                  isLoading: authController.isLoading.value,
                   title: "Proceed",
                   backgroundColor: canProceed
                       ? AppColors.buttonPrimary
                       : Colors.grey,
-                  onTap: canProceed ? onProceed : null,
+                  onTap: (canProceed && !authController.isLoading.value)
+                      ? onProceed
+                      : null,
                 );
               }),
             ],
