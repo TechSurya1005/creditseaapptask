@@ -54,34 +54,32 @@ class _ProfileViewState extends State<ProfileView> {
   Future<void> firstLoad() async {
     try {
       final response = await loanController.getLoanStatus();
-      if (response['success'] == true && response['data'] != null) {
-        final status = response['data']['status'];
-        if (status == 'submitted') {
-          setState(() {
-            currentStepIndicator = 1; // Offering Section
-          });
-        } else if ([
-          'under_review',
-          'kyc',
-          'enach',
-          'esign',
-          'disbursement',
-          'active',
-          'rejected',
-          'paid',
-          'overdue',
-        ].contains(status)) {
-          setState(() {
-            currentStepIndicator = 2; // Approval Section
-          });
+
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+
+        if (response['success'] == true && response['data'] != null) {
+          final status = response['data']['status'];
+
+          if (status == 'submitted') {
+            setState(() => currentStepIndicator = 1);
+          } else if ([
+            'under_review',
+            'kyc',
+            'enach',
+            'esign',
+            'disbursement',
+            'active',
+            'rejected',
+            'paid',
+            'overdue',
+          ].contains(status)) {
+            setState(() => currentStepIndicator = 2);
+          }
+        } else if (widget.routeFrom == "loanCalculator") {
+          setState(() => currentStepIndicator = 1);
         }
-      } else {
-        if (widget.routeFrom == "loanCalculator") {
-          setState(() {
-            currentStepIndicator = 1;
-          });
-        }
-      }
+      });
     } catch (e) {
       debugPrint("Error fetching loan status: $e");
     }

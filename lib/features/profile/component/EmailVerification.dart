@@ -86,7 +86,8 @@ class _EmailVerificationState extends State<EmailVerification> {
           showAppDialog(
             context,
             title: 'Success',
-            subtitle: 'OTP sent to your email successfully.',
+            subtitle:
+                'OTP sent to your email successfully. ${response['otp'].toString()}',
             dialogType: DialogType.success,
           );
         }
